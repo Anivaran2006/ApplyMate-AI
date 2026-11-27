@@ -116,6 +116,26 @@ def test_vercel_clean_urls_and_rewrites():
     assert "/login" in sources
     assert "/signup" in sources
     assert "/dashboard" in sources
+    assert "/settings" in sources
     assert "/forgot-password" in sources
     assert "/reset-password" in sources
+    assert "/static/(.*)" in sources
+
+
+def test_auth_windows_css_and_controls():
+    """Verify shared auth stylesheet exists and password toggles use vector icons and ARIA attributes."""
+    auth_css = FRONTEND_DIR / "css" / "auth.css"
+    assert auth_css.exists(), "Missing shared css/auth.css stylesheet"
+    css_text = auth_css.read_text(encoding="utf-8")
+    assert ".auth-window-card" in css_text
+    assert ".auth-mode-tabs" in css_text
+
+    for page in ["login.html", "signup.html", "reset-password.html"]:
+        html_text = (FRONTEND_DIR / page).read_text(encoding="utf-8")
+        assert "/static/css/auth.css" in html_text
+        assert "👁️" not in html_text, f"{page} should use SVG icons rather than emoji eyes"
+        soup = BeautifulSoup(html_text, "lxml")
+        for toggle_btn in soup.find_all("button", class_="password-toggle-btn"):
+            assert toggle_btn.get("aria-label"), f"Password toggle missing aria-label in {page}"
+            assert toggle_btn.find("svg") is not None, f"Password toggle missing SVG icon in {page}"
 

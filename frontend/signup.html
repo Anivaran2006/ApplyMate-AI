@@ -1,621 +1,531 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create Free Account — ApplyMate AI</title>
-  <meta name="description" content="Create your free ApplyMate AI account. Receive instant AI-summarized official notices for NEET, JEE, CUET, GATE, and UPSC.">
+  <meta name="description"
+    content="Create your free ApplyMate AI account. Receive instant AI-summarized official notices for NEET, JEE, CUET, GATE, and UPSC.">
   <link rel="stylesheet" href="/static/css/main.css">
-  <style>
-    body {
-      min-height: 100vh;
-      background-color: var(--bg-main);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .auth-split-wrapper {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      min-height: 100vh;
-      width: 100%;
-    }
-
-    /* Left Brand Panel */
-    .auth-brand-panel {
-      background-color: var(--bg-secondary);
-      border-right: 1px solid var(--border);
-      padding: 64px 64px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .auth-brand-panel::before {
-      content: '';
-      position: absolute;
-      bottom: -200px;
-      right: -200px;
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(182, 243, 107, 0.05) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .brand-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-content {
-      max-width: 580px;
-      margin: 36px 0;
-    }
-
-    .brand-headline {
-      font-size: clamp(2rem, 3.2vw, 3rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: 20px;
-    }
-
-    .brand-headline span {
-      color: var(--primary);
-    }
-
-    .brand-subtext {
-      font-size: 1.0625rem;
-      line-height: 1.65;
-      color: var(--text-secondary);
-      margin-bottom: 32px;
-    }
-
-    .brand-benefits-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-
-    .benefit-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.9375rem;
-      color: var(--text-primary);
-    }
-
-    .benefit-check {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--primary-dim);
-      border: 1px solid var(--primary-border);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .quote-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 24px;
-      position: relative;
-    }
-
-    .quote-text {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      font-style: italic;
-      margin-bottom: 12px;
-    }
-
-    .quote-author {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .quote-author span {
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-
-    .brand-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-    }
-
-    /* Right Form Panel */
-    .auth-form-panel {
-      background-color: var(--bg-main);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 48px 36px;
-      overflow-y: auto;
-    }
-
-    .auth-form-container {
-      width: 100%;
-      max-width: 460px;
-    }
-
-    .back-home-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      transition: color var(--transition);
-    }
-    .back-home-link:hover {
-      color: var(--primary);
-    }
-
-    .form-heading {
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .form-subheading {
-      font-size: 0.9375rem;
-      color: var(--text-secondary);
-      margin-bottom: 28px;
-      line-height: 1.5;
-    }
-
-    .password-wrap {
-      position: relative;
-    }
-
-    .password-toggle-btn {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 4px;
-      font-size: 0.875rem;
-    }
-    .password-toggle-btn:hover {
-      color: var(--text-primary);
-    }
-
-    /* Strength Meter */
-    .strength-wrapper {
-      margin-top: 8px;
-    }
-
-    .strength-bar-bg {
-      height: 4px;
-      background: var(--bg-elevated);
-      border-radius: var(--radius-full);
-      overflow: hidden;
-      margin-bottom: 4px;
-    }
-
-    .strength-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: var(--radius-full);
-      transition: width 0.3s ease, background-color 0.3s ease;
-    }
-
-    .strength-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .checkbox-wrap {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin: 20px 0 24px;
-      font-size: 0.8125rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .checkbox-wrap input[type="checkbox"] {
-      margin-top: 3px;
-      accent-color: var(--primary);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-
-    .checkbox-wrap a {
-      color: var(--primary);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .auth-divider {
-      display: flex;
-      align-items: center;
-      margin: 24px 0;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .auth-divider::before, .auth-divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-    .auth-divider span {
-      padding: 0 14px;
-    }
-
-    .switch-auth-text {
-      text-align: center;
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-    }
-    .switch-auth-text a {
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    /* ── Responsiveness ── */
-    @media (max-width: 1024px) {
-      .auth-split-wrapper {
-        grid-template-columns: 1fr;
-      }
-      .auth-brand-panel {
-        display: none;
-      }
-      .auth-form-panel {
-        padding: 48px 24px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="/static/css/auth.css">
 </head>
+
 <body>
 
-<a href="#signupForm" class="skip-link">Skip to registration form</a>
+  <a href="#signupForm" class="skip-link">Skip to registration form</a>
 
-<div class="auth-split-wrapper">
+  <div class="auth-split-wrapper">
 
-  <!-- ── Left Brand & Editorial Panel ── -->
-  <aside class="auth-brand-panel" aria-label="ApplyMate Benefits">
-    <div class="brand-top">
-      <a href="/" class="navbar-logo" aria-label="ApplyMate AI Home">
-        <div class="logo-symbol" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-            <path d="M2 17l10 5 10-5"></path>
-            <path d="M2 12l10 5 10-5"></path>
-          </svg>
-        </div>
-        ApplyMate <span class="text-accent">AI</span>
-      </a>
-    </div>
+    <!-- ── Left Brand & Onboarding Editorial Panel ── -->
+    <aside class="auth-brand-panel" aria-label="ApplyMate Benefits">
+      <div class="auth-ambient-glow auth-ambient-glow-alt" aria-hidden="true"></div>
 
-    <div class="brand-content">
-      <h1 class="brand-headline">
-        Your unfair advantage in <span>examination preparation.</span>
-      </h1>
-      <p class="brand-subtext">
-        Focus your cognitive energy on problem-solving and syllabus mastery. Let ApplyMate handle the continuous vigilance of portals, releases, and deadlines.
-      </p>
+      <div class="brand-top animate-in">
+        <a href="/" class="brand-logo" aria-label="ApplyMate AI Home">
+          <div class="logo-symbol" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <span>ApplyMate <span class="text-accent">AI</span></span>
+        </a>
 
-      <div class="brand-benefits-list">
-        <div class="benefit-item">
-          <div class="benefit-check" aria-hidden="true">✓</div>
-          <span>Free forever for competitive student aspirants</span>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-check" aria-hidden="true">✓</div>
-          <span>Instant Telegram bot setup in under 30 seconds</span>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-check" aria-hidden="true">✓</div>
-          <span>10+ Premier exams covered: NEET, JEE, CUET, GATE, UPSC</span>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-check" aria-hidden="true">✓</div>
-          <span>AI summaries and one-tap Hindi translations for every circular</span>
-        </div>
+        <span class="badge badge-accent">Free for Students</span>
       </div>
 
-      <div class="quote-card">
-        <p class="quote-text">
-          "ApplyMate verified the NTA notification 4 minutes after it was published. The AI summary told me the exact closing date and eligibility without having to parse a 40-page PDF."
+      <div class="brand-content">
+        <div class="brand-eyebrow animate-in delay-1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          60-Second Onboarding
+        </div>
+
+        <h1 class="brand-headline animate-in delay-1">
+          Focus on your syllabus. Let us watch <span>every portal.</span>
+        </h1>
+
+        <p class="brand-subtext animate-in delay-2">
+          Join competitive aspirants across India who replace daily portal refreshing and circular guesswork with verified, AI-distilled examination alerts.
         </p>
-        <div class="quote-author">
-          Aakash V. <span>• JEE Advanced Aspirant, 2026</span>
-        </div>
-      </div>
-    </div>
 
-    <div class="brand-bottom">
-      <span>© 2026 ApplyMate AI</span>
-      <span>Verified Official Sources Only</span>
-    </div>
-  </aside>
-
-  <!-- ── Right Registration Form Panel ── -->
-  <main class="auth-form-panel">
-    <div class="auth-form-container">
-      <a href="/" class="back-home-link" aria-label="Return to Homepage">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-        Back to Home
-      </a>
-
-      <h2 class="form-heading">Create your free account</h2>
-      <p class="form-subheading">Set up your profile to receive instant examination alerts.</p>
-
-      <div id="errorAlert" class="alert alert-danger" role="alert" style="display:none;" aria-live="assertive">
-        <span aria-hidden="true">✕</span>
-        <span id="errorMessage">Please check your inputs and try again.</span>
-      </div>
-
-      <form id="signupForm" novalidate onsubmit="handleSignup(event)">
-        <div class="form-group">
-          <label for="fullName" class="form-label">Full Name</label>
-          <input
-            type="text"
-            id="fullName"
-            name="fullName"
-            class="input"
-            placeholder="Priya Sharma"
-            autocomplete="name"
-            required
-            aria-required="true"
-          >
+        <div class="source-chips-row animate-in delay-2" aria-label="Primary sources monitored">
+          <span class="source-chip"><span class="source-chip-dot" aria-hidden="true"></span>nta.ac.in</span>
+          <span class="source-chip"><span class="source-chip-dot" aria-hidden="true"></span>upsc.gov.in</span>
+          <span class="source-chip"><span class="source-chip-dot" aria-hidden="true"></span>gate2026</span>
+          <span class="source-chip"><span class="source-chip-dot" aria-hidden="true"></span>ssc.gov.in</span>
         </div>
 
-        <div class="form-group">
-          <label for="email" class="form-label">Email address</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            class="input"
-            placeholder="priya@example.com"
-            autocomplete="email"
-            required
-            aria-required="true"
-          >
-        </div>
-
-        <div class="form-group">
-          <label for="password" class="form-label">Password</label>
-          <div class="password-wrap">
-            <input
-              type="password"
-              id="password"
-              name="password"
-              class="input"
-              placeholder="Minimum 8 characters"
-              autocomplete="new-password"
-              required
-              aria-required="true"
-              style="padding-right:44px;"
-              oninput="checkPasswordStrength()"
-            >
-            <button
-              type="button"
-              id="togglePassword"
-              class="password-toggle-btn"
-              aria-label="Toggle password visibility"
-              onclick="togglePasswordVisibility('password', 'togglePassword')"
-            >
-              👁️
-            </button>
+        <div class="brand-features animate-in delay-2" style="margin-bottom:28px;">
+          <div class="brand-feature-item">
+            <div class="feature-icon-box" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div>
+              <div class="feature-text-title">Zero Noise, Category-Matched Alerts</div>
+              <div class="feature-text-desc">Select your target exams now — only circulars matching your path reach your Telegram and email.</div>
+            </div>
           </div>
 
-          <!-- Password Strength Meter -->
-          <div class="strength-wrapper" aria-live="polite">
-            <div class="strength-bar-bg">
-              <div id="strengthFill" class="strength-bar-fill"></div>
+          <div class="brand-feature-item">
+            <div class="feature-icon-box" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
             </div>
-            <div class="strength-label">
-              <span>Password Strength</span>
-              <span id="strengthText">Too short</span>
+            <div>
+              <div class="feature-text-title">One-Tap Hindi Translations &amp; Deadlines</div>
+              <div class="feature-text-desc">Translate any circular to Hindi or ask the AI assistant follow-up eligibility questions inside your dashboard.</div>
             </div>
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="confirmPassword" class="form-label">Confirm Password</label>
-          <div class="password-wrap">
-            <input
-              type="password"
-              id="confirmPassword"
-              name="confirmPassword"
-              class="input"
-              placeholder="Re-enter password"
-              autocomplete="new-password"
-              required
-              aria-required="true"
-              style="padding-right:44px;"
-            >
-            <button
-              type="button"
-              id="toggleConfirmPassword"
-              class="password-toggle-btn"
-              aria-label="Toggle confirm password visibility"
-              onclick="togglePasswordVisibility('confirmPassword', 'toggleConfirmPassword')"
-            >
-              👁️
-            </button>
+        <div class="quote-card animate-in delay-3">
+          <p class="quote-text">
+            "ApplyMate surfaced the NTA correction window update within 4 minutes of upload. The AI summary gave me the closing hour and Aadhaar requirement immediately."
+          </p>
+          <div class="quote-author">
+            <div class="quote-avatar" aria-hidden="true">AV</div>
+            <div>Aakash Verma <span>• JEE Advanced Aspirant</span></div>
           </div>
         </div>
+      </div>
 
-        <div class="checkbox-wrap">
-          <input type="checkbox" id="agreeTerms" required aria-required="true">
-          <label for="agreeTerms">
-            I agree to receive verified educational exam alerts and acknowledge the ApplyMate <a href="/terms" onclick="event.preventDefault(); alert('Terms: ApplyMate AI is an independent notification platform aggregating official public circulars.');">Terms of Service</a>.
-          </label>
+      <div class="brand-bottom animate-in delay-4">
+        <span>© 2026 ApplyMate AI</span>
+        <span>Verified Official Sources Only</span>
+      </div>
+    </aside>
+
+    <!-- ── Right Registration Form Window Panel ── -->
+    <main class="auth-form-panel bg-grid-pattern">
+
+      <!-- Mobile/Tablet Compact Header -->
+      <div class="mobile-auth-header">
+        <a href="/" class="brand-logo" aria-label="ApplyMate AI Home">
+          <div class="logo-symbol" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <span>ApplyMate <span class="text-accent">AI</span></span>
+        </a>
+        <a href="/" class="back-home-link" style="margin-bottom:0;" aria-label="Return to Homepage">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Home
+        </a>
+      </div>
+
+      <div class="auth-form-container">
+        <div class="auth-top-bar">
+          <a href="/" class="back-home-link" aria-label="Return to Homepage">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to Landing Page
+          </a>
+          <span class="badge badge-outline" style="font-family:var(--font-mono); font-size:0.7rem;">FREE ACCOUNT</span>
         </div>
 
-        <button type="submit" id="submitBtn" class="btn btn-primary btn-full btn-lg">
-          <span id="btnText">Create Free Account</span>
-          <span id="btnSpinner" class="spinner" style="display:none;" aria-hidden="true"></span>
+        <!-- Mode Switcher Window Header -->
+        <nav class="auth-mode-tabs" aria-label="Authentication mode">
+          <a href="/login" class="auth-mode-tab">Sign In</a>
+          <a href="/signup" class="auth-mode-tab active" aria-current="page">Create Account</a>
+        </nav>
+
+        <div class="auth-window-card" id="signupCard">
+          <h2 class="form-heading">Create your free account</h2>
+          <p class="form-subheading">Personalize your examination tracks and activate real-time alerts.</p>
+
+          <div id="errorAlert" class="alert alert-danger" role="alert" style="display:none;" aria-live="assertive">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="flex-shrink:0; margin-top:2px;" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+            <span id="errorMessage">Please check your inputs and try again.</span>
+          </div>
+
+          <form id="signupForm" novalidate onsubmit="handleSignup(event)">
+            <div class="form-group">
+              <label for="fullName" class="form-label">Full Name</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </span>
+                <input type="text" id="fullName" name="fullName" class="input" placeholder="Priya Sharma"
+                  autocomplete="name" required aria-required="true">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email address</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </span>
+                <input type="email" id="email" name="email" class="input" placeholder="priya@example.com"
+                  autocomplete="email" required aria-required="true" oninput="validateSignupEmail()">
+              </div>
+              <div class="field-hint-row">
+                <span id="emailFeedback" class="field-feedback">Please enter a valid email address</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </span>
+                <input type="password" id="password" name="password" class="input has-toggle"
+                  placeholder="Minimum 8 characters" autocomplete="new-password" required aria-required="true"
+                  oninput="checkPasswordStrength(); checkPasswordMatch();">
+                <button type="button" id="togglePassword" class="password-toggle-btn"
+                  aria-label="Show password" aria-pressed="false"
+                  onclick="togglePasswordVisibility('password', 'togglePassword', 'eyePwdShow', 'eyePwdHide')">
+                  <svg id="eyePwdShow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <svg id="eyePwdHide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </button>
+              </div>
+
+              <!-- 4-Segment Strength Visualizer + Live Requirements -->
+              <div class="strength-wrapper" aria-live="polite">
+                <div class="strength-segments" aria-hidden="true">
+                  <div class="strength-seg" id="seg1"></div>
+                  <div class="strength-seg" id="seg2"></div>
+                  <div class="strength-seg" id="seg3"></div>
+                  <div class="strength-seg" id="seg4"></div>
+                </div>
+                <div class="strength-meta">
+                  <span>Strength</span>
+                  <span id="strengthText">Enter password</span>
+                </div>
+                <div class="req-chips">
+                  <span class="req-chip" id="reqLen">8+ chars</span>
+                  <span class="req-chip" id="reqUpper">Uppercase</span>
+                  <span class="req-chip" id="reqNum">Number</span>
+                  <span class="req-chip" id="reqSym">Symbol</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </span>
+                <input type="password" id="confirmPassword" name="confirmPassword" class="input has-toggle"
+                  placeholder="Re-enter password" autocomplete="new-password" required aria-required="true"
+                  oninput="checkPasswordMatch()">
+                <button type="button" id="toggleConfirmPassword" class="password-toggle-btn"
+                  aria-label="Show confirm password" aria-pressed="false"
+                  onclick="togglePasswordVisibility('confirmPassword', 'toggleConfirmPassword', 'eyeConfShow', 'eyeConfHide')">
+                  <svg id="eyeConfShow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  <svg id="eyeConfHide" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                </button>
+              </div>
+              <div class="field-hint-row">
+                <span id="matchFeedback" class="field-feedback">Passwords do not match</span>
+              </div>
+            </div>
+
+            <!-- Optional Target Exam Pre-Subscription Picker -->
+            <div class="exam-picker-group">
+              <div class="exam-picker-label">
+                <span>Target exams (optional)</span>
+                <span style="font-size:0.7rem; color:var(--text-muted);" id="selectedExamCount">0 selected</span>
+              </div>
+              <div class="exam-picker-pills" role="group" aria-label="Pre-select exam alert categories">
+                <button type="button" class="exam-pill-btn" data-exam="NEET" aria-pressed="false" onclick="toggleExamPill(this)">NEET</button>
+                <button type="button" class="exam-pill-btn" data-exam="JEE" aria-pressed="false" onclick="toggleExamPill(this)">JEE</button>
+                <button type="button" class="exam-pill-btn" data-exam="CUET" aria-pressed="false" onclick="toggleExamPill(this)">CUET</button>
+                <button type="button" class="exam-pill-btn" data-exam="GATE" aria-pressed="false" onclick="toggleExamPill(this)">GATE</button>
+                <button type="button" class="exam-pill-btn" data-exam="UPSC" aria-pressed="false" onclick="toggleExamPill(this)">UPSC</button>
+                <button type="button" class="exam-pill-btn" data-exam="SSC" aria-pressed="false" onclick="toggleExamPill(this)">SSC</button>
+                <button type="button" class="exam-pill-btn" data-exam="CAT" aria-pressed="false" onclick="toggleExamPill(this)">CAT</button>
+                <button type="button" class="exam-pill-btn" data-exam="BANKING" aria-pressed="false" onclick="toggleExamPill(this)">Banking</button>
+              </div>
+            </div>
+
+            <div class="checkbox-wrap">
+              <input type="checkbox" id="agreeTerms" required aria-required="true">
+              <label for="agreeTerms">
+                I agree to receive verified educational exam alerts and accept ApplyMate's
+                <button type="button" class="terms-trigger-btn" onclick="openTermsModal()">Terms of Service</button>.
+              </label>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary btn-full btn-lg auth-submit-btn">
+              <span id="btnText">Create Free Account</span>
+              <span id="btnSpinner" class="spinner" style="display:none;" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="auth-divider">
+            <span>Existing Member</span>
+          </div>
+
+          <div class="switch-auth-text">
+            Already have an account?
+            <a href="/login">Sign in to your dashboard</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Accessible Terms Modal (Replaces window.alert) -->
+  <div class="auth-modal-overlay" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+    <div class="auth-modal-box">
+      <div class="auth-modal-head">
+        <h3 id="termsModalTitle" style="font-size:1.05rem;">ApplyMate AI — Terms of Service</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeTermsModal()" aria-label="Close Terms dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
-      </form>
-
-      <div class="auth-divider">
-        <span>Already Registered?</span>
       </div>
-
-      <div class="switch-auth-text">
-        Existing account?
-        <a href="/login">Sign in to your dashboard</a>
+      <div class="auth-modal-body">
+        <p><strong>1. Verified Primary Aggregation:</strong> ApplyMate AI is an independent student productivity platform monitoring publicly published official circulars from NTA, UPSC, IITs, IIMs, and government portals.</p>
+        <p><strong>2. AI Summaries:</strong> Gemini AI summaries and Hindi translations are generated for rapid comprehension. Candidates must always verify final submission instructions directly against the linked official gazette PDF.</p>
+        <p><strong>3. Privacy &amp; Notifications:</strong> Your email address and optional Telegram Chat ID are used solely to deliver alerts for exam categories you subscribe to. We never sell aspirant data or send promotional spam.</p>
+      </div>
+      <div class="auth-modal-foot">
+        <button type="button" class="btn btn-primary btn-sm" onclick="acceptTermsFromModal()">Accept &amp; Continue</button>
       </div>
     </div>
-  </main>
+  </div>
 
-</div>
+  <script src="/static/js/config.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script>
+    requireGuest();
 
-<script src="/static/js/config.js"></script>
-<script src="/static/js/api.js"></script>
-<script>
-  // Redirect logged-in users away from signup page
-  requireGuest();
+    const selectedExams = new Set();
 
-  function togglePasswordVisibility(inputId, btnId) {
-    const pwdInput = document.getElementById(inputId);
-    const toggleBtn = document.getElementById(btnId);
-    if (pwdInput.type === 'password') {
-      pwdInput.type = 'text';
-      toggleBtn.setAttribute('aria-label', 'Hide password');
-    } else {
-      pwdInput.type = 'password';
-      toggleBtn.setAttribute('aria-label', 'Show password');
-    }
-  }
-
-  function checkPasswordStrength() {
-    const val = document.getElementById('password').value;
-    const fill = document.getElementById('strengthFill');
-    const text = document.getElementById('strengthText');
-
-    let score = 0;
-    if (val.length >= 8) score++;
-    if (/[A-Z]/.test(val)) score++;
-    if (/[0-9]/.test(val)) score++;
-    if (/[^A-Za-z0-9]/.test(val)) score++;
-
-    if (val.length === 0) {
-      fill.style.width = '0%';
-      text.textContent = 'Too short';
-      text.style.color = 'var(--text-muted)';
-    } else if (score <= 1) {
-      fill.style.width = '25%';
-      fill.style.backgroundColor = '#EF4444';
-      text.textContent = 'Weak (add numbers/symbols)';
-      text.style.color = '#EF4444';
-    } else if (score === 2) {
-      fill.style.width = '50%';
-      fill.style.backgroundColor = '#F59E0B';
-      text.textContent = 'Fair';
-      text.style.color = '#F59E0B';
-    } else if (score === 3) {
-      fill.style.width = '75%';
-      fill.style.backgroundColor = '#38BDF8';
-      text.textContent = 'Good';
-      text.style.color = '#38BDF8';
-    } else {
-      fill.style.width = '100%';
-      fill.style.backgroundColor = '#B6F36B';
-      text.textContent = 'Strong';
-      text.style.color = '#B6F36B';
-    }
-  }
-
-  async function handleSignup(e) {
-    e.preventDefault();
-    const fullName = document.getElementById('fullName').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value;
-    const confirmPassword = document.getElementById('confirmPassword').value;
-    const agreeTerms = document.getElementById('agreeTerms').checked;
-
-    const errorAlert = document.getElementById('errorAlert');
-    const errorMessage = document.getElementById('errorMessage');
-    const submitBtn = document.getElementById('submitBtn');
-    const btnText = document.getElementById('btnText');
-    const btnSpinner = document.getElementById('btnSpinner');
-
-    errorAlert.style.display = 'none';
-
-    if (!fullName || !email || !password || !confirmPassword) {
-      errorMessage.textContent = 'Please fill out all required fields.';
-      errorAlert.style.display = 'flex';
-      return;
+    function toggleExamPill(btn) {
+      const exam = btn.dataset.exam;
+      if (selectedExams.has(exam)) {
+        selectedExams.delete(exam);
+        btn.classList.remove('selected');
+        btn.setAttribute('aria-pressed', 'false');
+      } else {
+        selectedExams.add(exam);
+        btn.classList.add('selected');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+      document.getElementById('selectedExamCount').textContent = `${selectedExams.size} selected`;
     }
 
-    if (password.length < 8) {
-      errorMessage.textContent = 'Password must be at least 8 characters long.';
-      errorAlert.style.display = 'flex';
-      return;
+    function openTermsModal() {
+      document.getElementById('termsModal').classList.add('open');
     }
 
-    if (password !== confirmPassword) {
-      errorMessage.textContent = 'Passwords do not match. Please verify.';
-      errorAlert.style.display = 'flex';
-      return;
+    function closeTermsModal() {
+      document.getElementById('termsModal').classList.remove('open');
     }
 
-    if (!agreeTerms) {
-      errorMessage.textContent = 'Please agree to the notification terms to proceed.';
-      errorAlert.style.display = 'flex';
-      return;
+    function acceptTermsFromModal() {
+      document.getElementById('agreeTerms').checked = true;
+      closeTermsModal();
     }
 
-    submitBtn.disabled = true;
-    btnText.style.display = 'none';
-    btnSpinner.style.display = 'inline-block';
+    function togglePasswordVisibility(inputId, btnId, showId, hideId) {
+      const pwdInput = document.getElementById(inputId);
+      const toggleBtn = document.getElementById(btnId);
+      const eyeShow = document.getElementById(showId);
+      const eyeHide = document.getElementById(hideId);
+      const showing = pwdInput.type === 'text';
 
-    try {
-      const data = await API.auth.signup({
-        full_name: fullName,
-        email: email,
-        password: password,
+      pwdInput.type = showing ? 'password' : 'text';
+      toggleBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      toggleBtn.setAttribute('aria-pressed', showing ? 'false' : 'true');
+      eyeShow.style.display = showing ? 'block' : 'none';
+      eyeHide.style.display = showing ? 'none' : 'block';
+    }
+
+    function validateSignupEmail() {
+      const input = document.getElementById('email');
+      const fb = document.getElementById('emailFeedback');
+      const val = input.value.trim();
+      if (!val) {
+        input.classList.remove('input-error', 'input-valid');
+        fb.classList.remove('visible');
+        return true;
+      }
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      input.classList.toggle('input-error', !valid);
+      input.classList.toggle('input-valid', valid);
+      fb.classList.toggle('visible', !valid);
+      return valid;
+    }
+
+    function checkPasswordStrength() {
+      const val = document.getElementById('password').value;
+      const text = document.getElementById('strengthText');
+      const segs = [
+        document.getElementById('seg1'),
+        document.getElementById('seg2'),
+        document.getElementById('seg3'),
+        document.getElementById('seg4')
+      ];
+
+      const hasLen = val.length >= 8;
+      const hasUpper = /[A-Z]/.test(val);
+      const hasNum = /[0-9]/.test(val);
+      const hasSym = /[^A-Za-z0-9]/.test(val);
+
+      document.getElementById('reqLen').classList.toggle('met', hasLen);
+      document.getElementById('reqUpper').classList.toggle('met', hasUpper);
+      document.getElementById('reqNum').classList.toggle('met', hasNum);
+      document.getElementById('reqSym').classList.toggle('met', hasSym);
+
+      const score = [hasLen, hasUpper, hasNum, hasSym].filter(Boolean).length;
+      segs.forEach(s => {
+        s.className = 'strength-seg';
       });
 
-      Auth.setTokens(data);
-      showToast('Account created successfully! Preparing dashboard...', 'success');
-      setTimeout(() => {
-        window.location.href = '/dashboard';
-      }, 500);
-    } catch (err) {
-      errorMessage.textContent = err.message || 'Registration failed. Email may already be registered.';
-      errorAlert.style.display = 'flex';
-      submitBtn.disabled = false;
-      btnText.style.display = 'inline-block';
-      btnSpinner.style.display = 'none';
+      if (val.length === 0) {
+        text.textContent = 'Enter password';
+        text.style.color = 'var(--text-muted)';
+        return;
+      }
+
+      const levels = [
+        { cls: 'active-weak', label: 'Weak', color: '#EF4444' },
+        { cls: 'active-fair', label: 'Fair', color: '#F59E0B' },
+        { cls: 'active-good', label: 'Good', color: '#38BDF8' },
+        { cls: 'active-strong', label: 'Strong', color: '#B6F36B' },
+      ];
+      const idx = Math.max(0, score - 1);
+      const lvl = levels[idx];
+      for (let i = 0; i <= idx; i++) {
+        segs[i].classList.add(lvl.cls);
+      }
+      text.textContent = lvl.label;
+      text.style.color = lvl.color;
     }
-  }
-</script>
+
+    function checkPasswordMatch() {
+      const pwd = document.getElementById('password').value;
+      const confirmEl = document.getElementById('confirmPassword');
+      const confirm = confirmEl.value;
+      const fb = document.getElementById('matchFeedback');
+
+      if (!confirm) {
+        confirmEl.classList.remove('input-error', 'input-valid');
+        fb.classList.remove('visible', 'ok');
+        return true;
+      }
+
+      if (pwd === confirm) {
+        confirmEl.classList.remove('input-error');
+        confirmEl.classList.add('input-valid');
+        fb.textContent = 'Passwords match';
+        fb.classList.add('visible', 'ok');
+        return true;
+      } else {
+        confirmEl.classList.remove('input-valid');
+        confirmEl.classList.add('input-error');
+        fb.textContent = 'Passwords do not match';
+        fb.classList.remove('ok');
+        fb.classList.add('visible');
+        return false;
+      }
+    }
+
+    function triggerFormShake() {
+      const card = document.getElementById('signupCard');
+      card.classList.remove('shake-error');
+      void card.offsetWidth;
+      card.classList.add('shake-error');
+    }
+
+    async function handleSignup(e) {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const agreeTerms = document.getElementById('agreeTerms').checked;
+
+      const errorAlert = document.getElementById('errorAlert');
+      const errorMessage = document.getElementById('errorMessage');
+      const submitBtn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('btnText');
+      const btnSpinner = document.getElementById('btnSpinner');
+
+      errorAlert.style.display = 'none';
+
+      if (!fullName || !email || !password || !confirmPassword) {
+        errorMessage.textContent = 'Please fill out all required fields.';
+        errorAlert.style.display = 'flex';
+        triggerFormShake();
+        return;
+      }
+
+      if (!validateSignupEmail()) {
+        errorMessage.textContent = 'Please provide a valid email address.';
+        errorAlert.style.display = 'flex';
+        triggerFormShake();
+        return;
+      }
+
+      if (password.length < 8) {
+        errorMessage.textContent = 'Password must be at least 8 characters long.';
+        errorAlert.style.display = 'flex';
+        triggerFormShake();
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        errorMessage.textContent = 'Passwords do not match. Please verify.';
+        errorAlert.style.display = 'flex';
+        triggerFormShake();
+        return;
+      }
+
+      if (!agreeTerms) {
+        errorMessage.textContent = 'Please agree to the alert Terms of Service to continue.';
+        errorAlert.style.display = 'flex';
+        triggerFormShake();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      btnText.textContent = 'Creating account...';
+      btnSpinner.style.display = 'inline-block';
+
+      try {
+        const data = await API.auth.signup({
+          full_name: fullName,
+          email: email,
+          password: password,
+        });
+
+        Auth.setTokens(data);
+
+        if (selectedExams.size > 0) {
+          try {
+            await API.subscriptions.bulkUpdate(Array.from(selectedExams));
+          } catch (subErr) {
+            // Non-blocking if user can configure later in dashboard
+          }
+        }
+
+        showToast('Account created successfully! Opening dashboard...', 'success');
+        setTimeout(() => {
+          window.location.href = '/dashboard';
+        }, 420);
+      } catch (err) {
+        errorMessage.textContent = err.message || 'Registration failed. Email may already be registered.';
+        errorAlert.style.display = 'flex';
+        triggerFormShake();
+        submitBtn.disabled = false;
+        btnText.textContent = 'Create Free Account';
+        btnSpinner.style.display = 'none';
+      }
+    }
+  </script>
 </body>
+
 </html>
